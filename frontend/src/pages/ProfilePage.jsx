@@ -46,10 +46,12 @@ const ProfilePage = () => {
   }, [user]);
 
   useEffect(() => {
-    api.get('/requests/mine')
-      .then((res) => setMyRequests(res.data))
-      .catch(() => {});
-  }, []);
+    if (user) {
+      api.get('/requests/mine')
+        .then((res) => setMyRequests(res.data))
+        .catch(() => {});
+    }
+  }, [user]);
 
   const handleSave = async () => {
     setSaving(true);

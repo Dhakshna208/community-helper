@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
@@ -12,10 +12,16 @@ const PostRequestPage = () => {
     skillNeeded: '',
     hours: 1,
     type: 'normal',
-    location: user?.city || '',
+    location: '',
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (user?.city) {
+      setForm((f) => ({ ...f, location: user.city }));
+    }
+  }, [user]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

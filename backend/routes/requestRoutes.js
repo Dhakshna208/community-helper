@@ -10,9 +10,9 @@ const {
 const { protect } = require('../middleware/authMiddleware');
 
 router.get('/', getAllRequests);
+router.get('/mine', protect, getMyRequests);
 router.post('/', protect, createRequest);
 router.put('/:id/accept', protect, acceptRequest);
 router.put('/:id/complete', protect, completeRequest);
-router.get('/mine', protect, getMyRequests);
 
 module.exports = router;

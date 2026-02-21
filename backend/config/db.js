@@ -11,6 +11,7 @@ const connectDB = async () => {
     console.log(`MongoDB connected (in-memory): ${uri}`);
   } catch (error) {
     console.error('MongoDB connection error:', error.message);
+    console.error('Full error:', error);
     process.exit(1);
   }
 };

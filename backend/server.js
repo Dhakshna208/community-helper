@@ -23,8 +23,9 @@ app.use('/api/leaderboard', leaderboardRoutes);
 app.get('/api/health', (req, res) => res.json({ status: 'ok', app: 'Ripple API' }));
 
 app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({ message: 'Internal server error' });
+  console.error('Error:', err.message);
+  console.error('Stack:', err.stack);
+  res.status(500).json({ message: 'Internal server error', error: err.message });
 });
 
 const PORT = process.env.PORT || 5000;
