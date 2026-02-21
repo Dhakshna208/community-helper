@@ -15,6 +15,11 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    console.error('API Error:', error.message);
+    if (error.response) {
+      console.error('Response data:', error.response.data);
+      console.error('Response status:', error.response.status);
+    }
     if (error.response?.status === 401) {
       localStorage.removeItem('ripple_token');
       window.location.href = '/login';

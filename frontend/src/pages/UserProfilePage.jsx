@@ -16,6 +16,10 @@ const UserProfilePage = () => {
       navigate('/profile', { replace: true });
       return;
     }
+    if (!currentUser) {
+      navigate('/login', { replace: true });
+      return;
+    }
     api.get(`/auth/user/${id}`)
       .then((res) => setProfile(res.data))
       .catch(() => navigate('/'))
